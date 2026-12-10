@@ -74,11 +74,12 @@
           "contactType": "private enquiries",
           "availableLanguage": "English",
           "url": "https://wa.me/447946052245",
-          "description": "Message first on WhatsApp or Signal to arrange a chat or remote consultation (such as Zoom)."
+          "description": "Message first on WhatsApp, Signal, or via chat.red-dragon-security.com to arrange a chat or remote consultation (such as Zoom)."
         },
         "sameAs": [
           "https://www.ukcybersecuritytesting.co.uk/",
           "https://www.marchlandlabs.online/",
+          "https://chat.red-dragon-security.com/",
           "https://wa.me/447946052245",
           "https://signal.me/#p/+447986903415"
         ]
@@ -148,7 +149,7 @@
             "name": "What do you check in an AI safety review?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "How chatbots, assistants, and workflows are set up so outside prompts or fake invoices cannot trick them into leaking data or doing things they should not."
+              "text": "How chatbots, assistants, and workflows are set up so outside prompts or fake invoices cannot trick them into leaking data or taking actions they should not."
             }
           },
           {
@@ -156,7 +157,7 @@
             "name": "How do I get in touch?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Send a message on WhatsApp or Signal first—remote consultations can then be set up over Zoom or another tool that suits."
+              "text": "Use the embedded chat on this page (chat.red-dragon-security.com) or message first on WhatsApp or Signal—remote consultations can then be set up over Zoom or another tool that suits."
             }
           }
         ]
@@ -454,6 +455,62 @@
       line-height: 1.45;
     }
 
+    /* EMBEDDED CHAT SECTION */
+    .chat-embed-panel {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .chat-embed-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.85rem 1.25rem;
+      background: rgba(0, 0, 0, 0.75);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      flex-wrap: wrap;
+    }
+
+    .chat-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .chat-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-red);
+      box-shadow: 0 0 10px var(--accent-red);
+    }
+
+    .chat-open-link {
+      font-size: 0.82rem;
+      color: var(--accent-soft);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .chat-open-link:hover {
+      text-decoration: underline;
+    }
+
+    .chat-iframe {
+      display: block;
+      width: 100%;
+      height: 540px;
+      border: 0;
+      background: #070707;
+    }
+
     .profile-panel {
       background: var(--card-bg);
       border: 1px solid rgba(255, 255, 255, 0.09);
@@ -727,6 +784,32 @@
       color: #ffffff;
     }
 
+    /* FLOATING CHAT LAUNCHER */
+    .floating-chat-btn {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 998;
+      background: linear-gradient(135deg, var(--accent-red), var(--accent-soft));
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 0.72rem 1.2rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 10px 28px rgba(255, 30, 56, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .floating-chat-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(255, 30, 56, 0.65);
+    }
+
     @media (max-width: 960px) {
       .hero,
       .profile-panel,
@@ -766,6 +849,10 @@
       #contact {
         padding: 1.35rem;
       }
+
+      .chat-iframe {
+        height: 460px;
+      }
     }
   </style>
 </head>
@@ -785,6 +872,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <nav aria-label="Primary Navigation">
       <ul>
         <li class="hide-mobile"><a href="#disciplines" onclick="trackEvent('nav_click', { target: 'rds_disciplines' })">What I Do</a></li>
+        <li class="hide-mobile"><a href="#live-chat" onclick="trackEvent('nav_click', { target: 'rds_chat' })">Live Chat</a></li>
         <li class="hide-mobile"><a href="#principal" onclick="trackEvent('nav_click', { target: 'rds_principal' })">About</a></li>
         <li class="hide-mobile"><a href="#practice" onclick="trackEvent('nav_click', { target: 'rds_practice' })">Other Sites</a></li>
         <li><a href="#faq" onclick="trackEvent('nav_click', { target: 'rds_faq' })">FAQ</a></li>
@@ -815,12 +903,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="hero-actions">
         <a href="https://wa.me/447946052245" target="_blank" rel="noopener noreferrer" class="btn-primary" onclick="trackEvent('lead_click', { channel: 'whatsapp', source: 'rds_hero' })">Message on WhatsApp</a>
         <a href="https://signal.me/#p/+447986903415" target="_blank" rel="noopener noreferrer" class="btn-secondary" onclick="trackEvent('lead_click', { channel: 'signal', source: 'rds_hero' })">Message on Signal</a>
+        <a href="#live-chat" class="btn-secondary" onclick="trackEvent('cta_click', { cta_name: 'rds_hero_chat' })">Open Chat</a>
       </div>
     </div>
 
     <aside class="contact-card" aria-label="Direct Contact">
       <h2>Get in Touch</h2>
-      <p>Message first on <strong>WhatsApp</strong> or <strong>Signal</strong> for advice, a talk, or a remote session on Zoom or another call tool.</p>
+      <p>Message first on <strong>WhatsApp</strong>, <strong>Signal</strong>, or the <strong>on-page chat</strong> for advice, a talk, or a remote session on Zoom or another call tool.</p>
 
       <div class="contact-channels">
         <a href="https://wa.me/447946052245" target="_blank" rel="noopener noreferrer" class="channel-item" onclick="trackEvent('lead_click', { channel: 'whatsapp', source: 'rds_hero_card' })">
@@ -831,13 +920,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="channel-label">Signal</span>
           <span class="channel-value">Start a Chat &rarr;</span>
         </a>
-        <a href="#disciplines" class="channel-item" onclick="trackEvent('cta_click', { cta_name: 'rds_hero_disciplines' })">
-          <span class="channel-label">Areas</span>
-          <span class="channel-value">Privacy &bull; Security &bull; Intel &bull; Footprint &bull; AI &rarr;</span>
+        <a href="https://chat.red-dragon-security.com" target="_blank" rel="noopener noreferrer" class="channel-item" onclick="trackEvent('lead_click', { channel: 'web_chat', source: 'rds_hero_card' })">
+          <span class="channel-label">Web Chat</span>
+          <span class="channel-value">chat.red-dragon-security.com &rarr;</span>
         </a>
       </div>
       <p class="contact-note">
-        Drop a message on WhatsApp or Signal first—remote consultations can then run on Zoom or whatever suits. Unannounced cold calls aren&rsquo;t used.
+        Drop a message on WhatsApp, Signal, or web chat first—remote consultations can then run on Zoom or whatever suits. Unannounced cold calls aren&rsquo;t used.
       </p>
     </aside>
   </section>
@@ -890,6 +979,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="card-meta">AI guardrails</div>
       </article>
+    </div>
+  </section>
+
+  <!-- EMBEDDED CHAT -->
+  <section id="live-chat" aria-labelledby="chat-heading">
+    <span class="eyebrow">Direct Chat</span>
+    <h2 id="chat-heading">Ask a Question or Start a Chat</h2>
+    <p class="section-lead">
+      Use the embedded chat below or open <a href="https://chat.red-dragon-security.com" target="_blank" rel="noopener noreferrer" style="color: var(--accent-soft); font-weight: 600;">chat.red-dragon-security.com</a> in a separate tab.
+    </p>
+
+    <div class="chat-embed-panel">
+      <div class="chat-embed-bar">
+        <span class="chat-status"><span class="chat-dot"></span> chat.red-dragon-security.com</span>
+        <a href="https://chat.red-dragon-security.com" target="_blank" rel="noopener noreferrer" class="chat-open-link" onclick="trackEvent('lead_click', { channel: 'web_chat', source: 'rds_embed_bar' })">Open in Full Window &rarr;</a>
+      </div>
+      <iframe
+        src="https://chat.red-dragon-security.com"
+        title="Red Dragon Security Chat"
+        class="chat-iframe"
+        loading="lazy"
+        allow="clipboard-write"
+      ></iframe>
     </div>
   </section>
 
@@ -1043,7 +1155,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <article class="faq-item">
         <h3>How do I get in touch?</h3>
-        <p>Message first on <a href="https://wa.me/447946052245" target="_blank" rel="noopener noreferrer" style="color: var(--accent-soft);">WhatsApp</a> or <a href="https://signal.me/#p/+447986903415" target="_blank" rel="noopener noreferrer" style="color: var(--accent-soft);">Signal</a>—remote calls on Zoom or another platform can be arranged from there.</p>
+        <p>Use the <a href="#live-chat" style="color: var(--accent-soft);">on-page chat</a> (<a href="https://chat.red-dragon-security.com" target="_blank" rel="noopener noreferrer" style="color: var(--accent-soft);">chat.red-dragon-security.com</a>), or message first on <a href="https://wa.me/447946052245" target="_blank" rel="noopener noreferrer" style="color: var(--accent-soft);">WhatsApp</a> or <a href="https://signal.me/#p/+447986903415" target="_blank" rel="noopener noreferrer" style="color: var(--accent-soft);">Signal</a>—remote calls on Zoom or another platform can be arranged from there.</p>
       </article>
     </div>
   </section>
@@ -1053,19 +1165,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="contact-layout">
       <div>
         <span class="eyebrow">Contact</span>
-        <h2 id="contact-heading" style="margin-bottom: 0.65rem;">Message First on WhatsApp or Signal</h2>
+        <h2 id="contact-heading" style="margin-bottom: 0.65rem;">Message First on WhatsApp, Signal, or Web Chat</h2>
         <p>
-          Based in <strong>Telford, Shropshire</strong>, working across the UK—in person locally or remotely via <strong>Zoom</strong> and other call tools. Message first on <a href="https://wa.me/447946052245" target="_blank" rel="noopener noreferrer" onclick="trackEvent('lead_click', { channel: 'whatsapp', source: 'rds_contact_section' })">WhatsApp</a> or <a href="https://signal.me/#p/+447986903415" target="_blank" rel="noopener noreferrer" onclick="trackEvent('lead_click', { channel: 'signal', source: 'rds_contact_section' })">Signal</a>.
+          Based in <strong>Telford, Shropshire</strong>, working across the UK—in person locally or remotely via <strong>Zoom</strong> and other call tools. Message first on <a href="https://wa.me/447946052245" target="_blank" rel="noopener noreferrer" onclick="trackEvent('lead_click', { channel: 'whatsapp', source: 'rds_contact_section' })">WhatsApp</a>, <a href="https://signal.me/#p/+447986903415" target="_blank" rel="noopener noreferrer" onclick="trackEvent('lead_click', { channel: 'signal', source: 'rds_contact_section' })">Signal</a>, or <a href="https://chat.red-dragon-security.com" target="_blank" rel="noopener noreferrer" onclick="trackEvent('lead_click', { channel: 'web_chat', source: 'rds_contact_section' })">chat.red-dragon-security.com</a>.
         </p>
       </div>
       <div class="hero-actions" style="justify-content: flex-end;">
         <a href="https://wa.me/447946052245" target="_blank" rel="noopener noreferrer" class="btn-primary" onclick="trackEvent('lead_click', { channel: 'whatsapp', source: 'rds_contact_cta' })">WhatsApp</a>
         <a href="https://signal.me/#p/+447986903415" target="_blank" rel="noopener noreferrer" class="btn-secondary" onclick="trackEvent('lead_click', { channel: 'signal', source: 'rds_contact_cta' })">Signal</a>
+        <a href="https://chat.red-dragon-security.com" target="_blank" rel="noopener noreferrer" class="btn-secondary" onclick="trackEvent('lead_click', { channel: 'web_chat', source: 'rds_contact_cta' })">Web Chat</a>
       </div>
     </div>
   </section>
 
 </main>
+
+<a href="#live-chat" class="floating-chat-btn" onclick="trackEvent('cta_click', { cta_name: 'rds_floating_chat' })">
+  <span class="chat-dot" style="background:#fff;box-shadow:none;"></span> Live Chat
+</a>
 
 <footer>
   <div class="footer-inner">
@@ -1073,9 +1190,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div>&copy; Red Dragon Security &bull; Matthew Beddoes &bull; Telford, Shropshire</div>
       <div class="footer-links">
         <a href="#disciplines">What I Do</a>
+        <a href="#live-chat">Live Chat</a>
         <a href="#principal">About</a>
         <a href="#practice">Other Sites</a>
         <a href="#faq">FAQ</a>
+        <a href="https://chat.red-dragon-security.com" target="_blank" rel="noopener noreferrer">chat.red-dragon-security.com</a>
         <a href="https://www.ukcybersecuritytesting.co.uk/" target="_blank" rel="noopener noreferrer">UK Cybersecurity Testing</a>
         <a href="https://www.marchlandlabs.online/" target="_blank" rel="noopener noreferrer">Marchland Labs</a>
       </div>
